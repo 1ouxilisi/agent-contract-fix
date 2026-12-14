@@ -1,0 +1,36 @@
+{
+  "name": "query_order",
+  "description": "查询订单当前状态，返回体带终态标识，调用方据此决定是否结束任务。",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": { "type": "string", "description": "订单号，以 A 开头" }
+    },
+    "required": ["order_id"],
+    "additionalProperties": false
+  },
+  "response": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": ["paid", "refunded", "closed", "rejected", "not_found"],
+        "description": "订单业务状态，必填"
+      },
+      "terminal": {
+        "type": "boolean",
+        "description": "是否为终态，true 表示调用方应结束任务，必填"
+      },
+      "order": {
+        "type": ["object", "null"],
+        "properties": {
+          "id": { "type": "string" },
+          "amount": { "type": "number" },
+          "state": { "type": "string" }
+        }
+      }
+    },
+    "required": ["status", "terminal"],
+    "note": "新增的两个字段均为必填。旧调用方忽略未知字段即可保持兼容，无需改参数。"
+  }
+}
