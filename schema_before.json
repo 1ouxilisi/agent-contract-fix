@@ -1,0 +1,26 @@
+{
+  "name": "query_order",
+  "description": "查询订单当前状态，供退款流程判断下一步动作。",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": { "type": "string", "description": "订单号，以 A 开头" }
+    },
+    "required": ["order_id"],
+    "additionalProperties": false
+  },
+  "response": {
+    "type": "object",
+    "properties": {
+      "order": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "amount": { "type": "number" },
+          "state": { "type": "string" }
+        }
+      }
+    },
+    "note": "缺陷：没有 status 与 terminal 字段，调用方无法判定任务是否结束。"
+  }
+}
